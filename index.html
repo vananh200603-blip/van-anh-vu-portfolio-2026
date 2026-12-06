@@ -2156,7 +2156,7 @@
       grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
       align-items: center;
       gap: clamp(36px, 7vw, 104px);
-      padding-top: clamp(58px, 8vw, 100px);
+      padding-top: clamp(32px, 4vw, 48px);
       padding-bottom: clamp(58px, 8vw, 100px);
       overflow: hidden;
       isolation: isolate;
@@ -2294,7 +2294,7 @@
       .news-panel {
         grid-template-columns: 1fr;
         gap: 30px;
-        padding-top: 54px;
+        padding-top: 36px;
         padding-bottom: 58px;
       }
       .news-photo { width: min(92%, 520px); padding: 16px 12px 14px 18px; gap: 10px 10px; }
@@ -2518,6 +2518,16 @@
     }
     .projects-panel .poster-line:nth-child(3) {
       margin-left: .08em;
+    }
+    #certificates .certificate-title-line {
+      display: block;
+      width: fit-content;
+    }
+    #certificates .certificate-title-line:nth-child(2) { margin-left: .72em; }
+    #certificates .certificate-title-line .poster-line {
+      display: inline-block;
+      width: auto;
+      margin-left: 0;
     }
     .projects-panel .title-highlight,
     #certificates .title-highlight,
@@ -3006,8 +3016,13 @@
       #education .education-list { grid-template-columns: 1fr; gap: 0; }
       #education .education-item:nth-child(n) { margin-top: 0; padding: 20px 0; }
     }
-    .hero { padding-bottom: 28px; }
-    .glance-panel { padding-top: 10px; padding-bottom: 24px; }
+    .hero { padding-bottom: 16px; }
+    .glance-panel { padding-top: 6px; padding-bottom: 12px; }
+    .glance-heading { margin-bottom: 16px; font-size: 20px; }
+    .glance-strip { max-width: 1160px; gap: 20px clamp(16px, 2vw, 30px); }
+    .glance-sticker::before { font-size: 12px; }
+    .glance-sticker span { font-size: 14px; line-height: 1.5; }
+    .glance-sticker strong { margin-bottom: 9px; font-size: 13px; }
     .hero-description,
     .availability,
     .hero-facts,
@@ -3022,8 +3037,11 @@
       line-height: 1.55;
     }
     @media (max-width: 600px) {
-      .hero { padding-bottom: 36px; }
-      .glance-panel { padding-top: 10px; padding-bottom: 20px; }
+      .hero { padding-bottom: 24px; }
+      .glance-panel { padding-top: 6px; padding-bottom: 12px; }
+      .glance-heading { margin-bottom: 14px; }
+      .glance-strip { gap: 18px 16px; }
+      .glance-sticker span { font-size: 13px; }
     }
     #in-the-news .news-photo.greenwich-poster,
     #in-the-news .news-photo.greenwich-poster:hover {
@@ -3193,7 +3211,7 @@
     <section class="panel awards-panel" id="certificates" aria-labelledby="certificates-title">
       <div class="section-heading">
         <div>
-          <h2 id="certificates-title"><span class="poster-line">Certificates</span><span class="poster-line">and awards</span></h2>
+          <h2 id="certificates-title"><span class="certificate-title-line">Certificates</span><span class="certificate-title-line">and <span class="poster-line">awards</span></span></h2>
           <span class="script">little milestones</span>
         </div>
       </div>
