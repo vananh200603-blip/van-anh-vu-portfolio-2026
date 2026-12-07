@@ -2547,84 +2547,179 @@
       margin: 0 0 5px;
       color: var(--ink);
     }
-    .experience-map {
-      counter-reset: discipline;
+    .experience-map { display: grid; gap: 32px; }
+    .experience-shelf-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 0 0 13px;
+      padding-top: 12px;
       border-top: 1px solid rgba(23, 26, 23, .42);
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 1.55rem;
+      font-weight: 400;
+      line-height: 1.1;
     }
-    .experience-route {
-      display: none;
-    }
-    .experience-stop {
-      display: grid;
-      grid-template-columns: 52px minmax(0, 1fr) minmax(240px, .7fr);
-      grid-template-rows: auto auto;
-      align-items: center;
-      gap: 2px clamp(18px, 3vw, 42px);
-      width: 100%;
-      margin: 0;
-      padding: 17px 0 19px;
-      border: 0;
-      border-bottom: 1px solid rgba(23, 26, 23, .42);
-      counter-increment: discipline;
-      color: inherit;
-      text-decoration: none;
-      transition: background-color .2s ease, padding-inline .2s ease;
-    }
-    .experience-stop:hover { padding-inline: 12px; background: rgba(184, 222, 114, .12); }
-    .experience-stop:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
-    .experience-stop:active { background: rgba(184, 222, 114, .22); }
-    .experience-stop::before {
-      grid-column: 1;
-      grid-row: 1 / span 2;
-      align-self: start;
-      padding-top: 5px;
-      color: #56604F;
-      content: "(" counter(discipline) ")";
-      font-size: 15px;
-      font-variant-numeric: tabular-nums;
-    }
-    .experience-stop h3 {
-      grid-column: 2;
-      grid-row: 1;
-      max-width: none;
-      margin: 0;
+    .experience-shelf-heading span {
       color: var(--ink);
       font-family: var(--sans);
-      font-size: clamp(1.65rem, 3vw, 3rem);
-      font-weight: 500;
-      letter-spacing: -.055em;
-      line-height: .98;
-      text-transform: uppercase;
-    }
-    .experience-stop .experience-skills {
-      grid-column: 2;
-      grid-row: 2;
-      margin: 4px 0 0;
-      color: #566B4C;
-      font-size: 12px;
-      line-height: 1.35;
-      text-transform: uppercase;
-    }
-    .experience-stop > p:last-child {
-      grid-column: 3;
-      grid-row: 1 / span 2;
-      max-width: 48ch;
-      justify-self: end;
-      margin: 0;
-      color: var(--ink);
-      font-size: 14px;
-      line-height: 1.45;
-    }
-    .experience-stop::after {
-      grid-column: 2 / -1;
-      grid-row: 3;
-      justify-self: end;
-      margin-top: 6px;
-      color: #566B4C;
-      content: "VIEW DETAILS ↗";
       font-size: 10px;
       font-weight: 600;
       letter-spacing: .08em;
+      text-align: right;
+      text-transform: uppercase;
+    }
+    .experience-card-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .experience-card-grid-work { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .experience-card {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid rgba(23, 26, 23, .24);
+      background: #FFFFFF;
+      color: var(--ink);
+      text-decoration: none;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .experience-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(23, 26, 23, .56);
+      box-shadow: 0 10px 24px rgba(23, 26, 23, .12);
+    }
+    .experience-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .experience-card-thumb { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #d7d4c7; }
+    .experience-card-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+    .experience-card-thumb-cim { background: #fff; }
+    .experience-card-thumb-cim img { object-fit: contain; transition: none; }
+    .experience-card:hover .experience-card-thumb img { transform: scale(1.04); }
+    .experience-card:hover .experience-card-thumb-cim img { transform: none; }
+    .experience-card-content { display: flex; flex: 1; flex-direction: column; padding: 13px 14px 14px; }
+    .experience-card .experience-skills {
+      margin: 0 0 8px;
+      color: var(--ink);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .075em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+    .experience-card h3 {
+      margin: 0 0 8px;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: clamp(1.18rem, 1.7vw, 1.48rem);
+      font-weight: 400;
+      line-height: 1.08;
+    }
+    .experience-card-summary { margin: 0; color: var(--ink); font-size: 12px; line-height: 1.5; }
+    .experience-card-link {
+      display: inline-block;
+      margin-top: auto;
+      padding-top: 14px;
+      color: var(--ink);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .experience-card-art {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      aspect-ratio: 4 / 3;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      padding: 15px;
+      color: var(--rice);
+    }
+    .experience-card-art > * { position: relative; z-index: 1; }
+    .experience-card-art strong {
+      max-width: 11ch;
+      font-family: var(--sans);
+      font-size: clamp(1.5rem, 2.4vw, 2.4rem);
+      font-weight: 700;
+      letter-spacing: -.07em;
+      line-height: .9;
+    }
+    .experience-card-art > span:last-child { font-size: 8px; font-weight: 600; letter-spacing: .1em; }
+    .experience-card-art::before,
+    .experience-card-art::after { position: absolute; z-index: 0; content: ""; }
+    .experience-card-art-savills {
+      background: linear-gradient(135deg, #43574E, #1F302D);
+      color: #F3F0E4;
+    }
+    .experience-card-art-savills::before {
+      top: 0;
+      right: 16%;
+      width: 1px;
+      height: 100%;
+      background: rgba(243, 240, 228, .34);
+      box-shadow: -38px 0 rgba(243, 240, 228, .16), -76px 0 rgba(243, 240, 228, .12);
+    }
+    .experience-card-art-savills::after {
+      right: 8%;
+      bottom: 20%;
+      width: 24%;
+      height: 34%;
+      border: 1px solid rgba(243, 240, 228, .7);
+      transform: skewY(-24deg);
+    }
+    .experience-card-art-ev { background: linear-gradient(140deg, #292B2D, #171A17); }
+    .experience-card-art-ev::before {
+      right: -15%;
+      bottom: -50%;
+      width: 88%;
+      aspect-ratio: 1;
+      border: 24px solid rgba(255, 255, 255, .32);
+      border-radius: 50%;
+    }
+    .experience-card-art-ev::after {
+      right: 12%;
+      bottom: 20%;
+      width: 54%;
+      height: 20%;
+      border: 2px solid rgba(255, 255, 255, .72);
+      border-radius: 55% 40% 15% 15%;
+      transform: skewX(-12deg);
+    }
+    .experience-card-art-finance { background: linear-gradient(140deg, #292B2D, #171A17); }
+    .experience-card-art-finance::before {
+      inset: 36% 0 0 0;
+      background: repeating-linear-gradient(0deg, transparent 0 23px, rgba(255, 255, 255, .18) 23px 24px), repeating-linear-gradient(90deg, transparent 0 25px, rgba(255, 255, 255, .14) 25px 26px);
+    }
+    .experience-card-art-finance::after {
+      right: 10%;
+      bottom: 18%;
+      width: 70%;
+      height: 42%;
+      border-top: 3px solid #FFFFFF;
+      border-right: 3px solid #FFFFFF;
+      clip-path: polygon(0 82%, 25% 54%, 42% 69%, 62% 24%, 77% 37%, 100% 0, 100% 100%, 0 100%);
+    }
+    .experience-card-art-lumea {
+      background: linear-gradient(145deg, #E9E4D7, #C9C4B6);
+      color: #252724;
+    }
+    .experience-card-art-lumea::before {
+      top: 18%;
+      right: 12%;
+      width: 34%;
+      aspect-ratio: 1;
+      border: 1px solid rgba(37, 39, 36, .72);
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 12px rgba(37, 39, 36, .08), 0 0 0 12px rgba(37, 39, 36, .12);
+    }
+    .experience-card-art-lumea::after {
+      top: 25%;
+      right: 19%;
+      width: 20%;
+      height: 20%;
+      border: 1px solid rgba(37, 39, 36, .64);
+      border-radius: 50%;
     }
     .experience-principle {
       display: block;
@@ -2663,50 +2758,11 @@
         gap: 12px;
         margin-bottom: 34px;
       }
-      .experience-map {
-        border-top: 1px solid rgba(23, 26, 23, .42);
-      }
-      .experience-stop,
-      .experience-stop:nth-child(n) {
-        grid-template-columns: 34px minmax(0, 1fr);
-        grid-template-rows: auto auto auto;
-        align-items: start;
-        gap: 3px 12px;
-        min-height: 0;
-        padding: 13px 0 15px;
-      }
-      .experience-stop::before {
-        grid-column: 1;
-        grid-row: 1 / span 3;
-        padding-top: 4px;
-        font-size: 12px;
-      }
-      .experience-stop h3 {
-        grid-column: 2;
-        grid-row: 1;
-        font-size: clamp(1.35rem, 6vw, 2rem);
-        line-height: 1;
-      }
-      .experience-stop .experience-skills {
-        grid-column: 2;
-        grid-row: 2;
-        margin-top: 3px;
-        font-size: 10px;
-      }
-      .experience-stop > p:last-child {
-        grid-column: 2;
-        grid-row: 3;
-        justify-self: start;
-        margin-top: 6px;
-        font-size: 13px;
-        line-height: 1.45;
-      }
-      .experience-stop::after {
-        grid-column: 2;
-        grid-row: 4;
-        justify-self: start;
-        margin-top: 8px;
-      }
+      .experience-card-grid,
+      .experience-card-grid-work { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .experience-card-content { padding: 12px; }
+      .experience-card h3 { font-size: clamp(1.15rem, 4vw, 1.5rem); }
+      .experience-card-summary { font-size: 12px; }
       .experience-principle {
         margin: 24px 0 0;
       }
@@ -2714,6 +2770,12 @@
       .experience-principle p {
         font-size: 15px;
       }
+    }
+    @media (max-width: 480px) {
+      .experience-card-grid,
+      .experience-card-grid-work { grid-template-columns: 1fr; }
+      .experience-card-thumb,
+      .experience-card-art { aspect-ratio: 16 / 9; }
     }
     .timeline > .job:first-child {
       display: grid;
@@ -2875,32 +2937,22 @@
       grid-area: photos;
       display: grid;
       grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
-      grid-template-rows: auto auto;
-      gap: 8px;
+      grid-template-rows: 170px 170px;
+      gap: 10px;
       min-width: 0;
       width: 100%;
-      max-width: 680px;
+      max-width: 620px;
       justify-self: center;
       margin-left: 0;
-      padding: 0 0 10px;
-    }
-    #education .education-photo-pair::before {
-      position: absolute;
-      z-index: 0;
-      top: 10%;
-      right: -3%;
-      bottom: 0;
-      left: 10%;
-      background: var(--accent);
-      content: "";
+      padding: 0;
     }
     #education .education-photo-pair img {
       position: relative;
       z-index: 1;
       display: block;
       width: 100%;
-      height: auto;
-      object-fit: contain;
+      height: 100%;
+      object-fit: cover;
     }
     #education .education-photo-pair img:first-child { grid-area: 1 / 1; }
     #education .education-photo-pair img:nth-child(2) { grid-area: 2 / 1; }
@@ -3153,54 +3205,98 @@
         <p class="section-copy">I bring marketing, consumer research and collaborative leadership together, with every decision grounded in people and insight.</p>
       </div>
       <div class="experience-map" id="projects" aria-label="Experience areas and related work">
-        <svg class="experience-route" viewBox="0 0 1000 2120" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M400 100 C330 115 330 225 500 260 S670 300 600 320 C670 390 670 470 400 540 C330 555 330 665 500 700 S670 740 600 760 C670 830 670 910 400 980 C330 995 330 1105 500 1140 S670 1180 600 1200 C670 1270 670 1350 400 1420 C330 1435 330 1545 500 1580 S670 1620 600 1640 C670 1710 670 1790 400 1860 C330 1875 330 1930 500 1960 S670 2000 600 2020"/>
-          <circle cx="400" cy="100" r="13"/>
-          <circle cx="600" cy="320" r="13"/>
-          <circle cx="400" cy="540" r="13"/>
-          <circle cx="600" cy="760" r="13"/>
-          <circle cx="400" cy="980" r="13"/>
-          <circle cx="600" cy="1200" r="13"/>
-          <circle cx="400" cy="1420" r="13"/>
-          <circle cx="600" cy="1640" r="13"/>
-          <circle cx="400" cy="1860" r="13"/>
-          <circle cx="600" cy="2020" r="13"/>
-        </svg>
-        <a class="experience-stop" href="experience/savills-digital-marketing.html" aria-label="View details: Savills digital marketing internship">
-          <h3>Savills digital marketing internship</h3>
-          <p class="experience-skills">Ho Chi Minh City / Oct 2026 to present / SEO / technical SEO / GEO/AEO / OtterlyAI / schema / visual design / HTML email</p>
-          <p>Contributed across bilingual thought leadership, technical SEO, AI-visibility strategy and campaign design. I authored content for the 37 blog posts and four news articles in the reporting set; the tracked set generated 850 organic clicks and 78.9K impressions.</p>
-        </a>
-        <a class="experience-stop" href="experience/strategic-planning.html" aria-label="View details: Chartered Institute of Marketing, The Pitch 2026">
-          <h3>Chartered Institute of Marketing, The Pitch 2026</h3>
-          <p class="experience-skills">IBM partner brief / global finalist / 2027 team mentor</p>
-          <p>Developed an inbound strategy connecting audience insight with creative direction to help SMEs worldwide navigate responsible AI. Our team reached the global Top 13, and I was invited back to mentor the next University of Greenwich teams.</p>
-        </a>
-        <a class="experience-stop" id="research" href="experience/research.html" aria-label="View details: Electric vehicle adoption research">
-          <h3>Electric vehicle adoption research</h3>
-          <p class="experience-skills">mixed methods / consumer behaviour / Excel / SPSS / NVivo</p>
-          <p>Enterprise Mobility dissertation (75%) on barriers to EV rental, later developed into a journal manuscript with my academic supervisor.</p>
-        </a>
-        <a class="experience-stop" href="experience/oatly-behaviour-change.html" aria-label="View details: Oatly social and sustainable marketing plan">
-          <h3>Oatly sustainable marketing plan</h3>
-          <p class="experience-skills">social marketing / sustainability / behaviour change</p>
-          <p>Built a five-year behaviour-change plan to make oat milk an easier everyday choice for UK households. Coursework grade: 80/100.</p>
-        </a>
-        <a class="experience-stop" href="experience/startup-project.html" aria-label="View details: Start-up Project">
-          <h3>Luméa Optical start-up</h3>
-          <p class="experience-skills">operations strategy / weighted scoring / supply chain</p>
-          <p>Built an operations strategy for Luméa Optical, developing its three-tier product range alongside supply-chain and cost planning.</p>
-        </a>
-        <a class="experience-stop" href="experience/financial-analysis.html" aria-label="View details: Microsoft and Activision Blizzard acquisition evaluation">
-          <h3>Microsoft acquisition evaluation</h3>
-          <p class="experience-skills">Microsoft / Activision Blizzard / financial ratio analysis</p>
-          <p>Compared Microsoft's financial position before and after its Activision Blizzard acquisition, assessing liquidity, solvency and profitability.</p>
-        </a>
-        <a class="experience-stop" href="experience/ikea-consumer-journey.html" aria-label="View details: IKEA consumer journey mapping">
-          <h3>IKEA consumer journey</h3>
-          <p class="experience-skills">London field trip / store observation / journey mapping</p>
-          <p>Mapped the customer journey during an IKEA London field trip, using in-store observations to examine the retail experience across customer touchpoints.</p>
-        </a>
+        <section class="experience-shelf" aria-labelledby="experience-work-title">
+          <h3 class="experience-shelf-heading" id="experience-work-title">Work and client experience <span>3 selected stories</span></h3>
+          <div class="experience-card-grid experience-card-grid-work">
+            <a class="experience-card" href="experience/savills-digital-marketing.html">
+              <div class="experience-card-thumb experience-card-art experience-card-art-savills" aria-hidden="true">
+                <strong>DIGITAL<br>MARKETING</strong>
+                <span>SEO · AI SEARCH · CAMPAIGNS</span>
+              </div>
+              <div class="experience-card-content">
+                <p class="experience-skills">Professional experience · SEO / content / campaigns</p>
+                <h3>Savills digital marketing internship</h3>
+                <p class="experience-card-summary">Contributed across bilingual thought leadership, technical SEO, AI-visibility strategy and campaign design. The tracked content set generated 850 organic clicks and 78.9K impressions.</p>
+                <span class="experience-card-link" aria-hidden="true">View experience ↗</span>
+              </div>
+            </a>
+            <a class="experience-card" href="experience/strategic-planning.html">
+              <div class="experience-card-thumb experience-card-thumb-cim">
+                <img src="images/cim-creative-direction-mood-board.png" alt="CIM The Pitch creative direction mood board" loading="lazy">
+              </div>
+              <div class="experience-card-content">
+                <p class="experience-skills">Campaign strategy · global finalist · mentor</p>
+                <h3>CIM The Pitch 2026</h3>
+                <p class="experience-card-summary">Connected audience insight with creative direction for a responsible-AI campaign. Our team reached the global Top 13; I returned to mentor the next University of Greenwich teams.</p>
+                <span class="experience-card-link" aria-hidden="true">View experience ↗</span>
+              </div>
+            </a>
+            <a class="experience-card" id="research" href="experience/research.html">
+              <div class="experience-card-thumb experience-card-art experience-card-art-ev" aria-hidden="true">
+                <strong>EV<br>ADOPTION</strong>
+                <span>TRUST · EXPERIENCE · CHOICE</span>
+              </div>
+              <div class="experience-card-content">
+                <p class="experience-skills">Client research · mixed methods · consumer behaviour</p>
+                <h3>Electric vehicle adoption research</h3>
+                <p class="experience-card-summary">Investigated barriers to EV rental in an Enterprise Mobility dissertation (75%), later developed into a journal manuscript with my academic supervisor.</p>
+                <span class="experience-card-link" aria-hidden="true">View experience ↗</span>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <section class="experience-shelf" aria-labelledby="experience-projects-title">
+          <h3 class="experience-shelf-heading" id="experience-projects-title">Selected projects <span>4 stories</span></h3>
+          <div class="experience-card-grid">
+            <a class="experience-card" href="experience/oatly-behaviour-change.html">
+              <div class="experience-card-thumb">
+                <img src="images/oatly-campaign-key-visual.png" alt="Oatly sustainable marketing campaign banner" loading="lazy">
+              </div>
+              <div class="experience-card-content">
+                <p class="experience-skills">Social marketing · sustainability · behaviour change</p>
+                <h3>Oatly sustainable marketing plan</h3>
+                <p class="experience-card-summary">Built a five-year behaviour-change plan to make oat milk an easier everyday choice for UK households. Coursework grade: 80/100.</p>
+                <span class="experience-card-link" aria-hidden="true">View project ↗</span>
+              </div>
+            </a>
+            <a class="experience-card" href="experience/startup-project.html">
+              <div class="experience-card-thumb experience-card-art experience-card-art-lumea" aria-hidden="true">
+                <strong>LUMÉA<br>OPTICAL</strong>
+                <span>OPERATIONS · PRODUCT · SUPPLY CHAIN</span>
+              </div>
+              <div class="experience-card-content">
+                <p class="experience-skills">Operations strategy · product range · supply chain</p>
+                <h3>Luméa Optical start-up</h3>
+                <p class="experience-card-summary">Built an operations strategy for Luméa Optical, developing its three-tier product range alongside supply-chain and cost planning.</p>
+                <span class="experience-card-link" aria-hidden="true">View project ↗</span>
+              </div>
+            </a>
+            <a class="experience-card" href="experience/financial-analysis.html">
+              <div class="experience-card-thumb experience-card-art experience-card-art-finance" aria-hidden="true">
+                <strong>M&amp;A<br>ANALYSIS</strong>
+                <span>LIQUIDITY · SOLVENCY · PROFITABILITY</span>
+              </div>
+              <div class="experience-card-content">
+                <p class="experience-skills">Financial analysis · acquisition evaluation</p>
+                <h3>Microsoft acquisition evaluation</h3>
+                <p class="experience-card-summary">Compared Microsoft's financial position before and after its Activision Blizzard acquisition, assessing liquidity, solvency and profitability.</p>
+                <span class="experience-card-link" aria-hidden="true">View project ↗</span>
+              </div>
+            </a>
+            <a class="experience-card" href="experience/ikea-consumer-journey.html">
+              <div class="experience-card-thumb">
+                <img src="images/project-ikea-cover.jpg" alt="IKEA consumer journey banner" loading="lazy">
+              </div>
+              <div class="experience-card-content">
+                <p class="experience-skills">London field trip · store observation · journey mapping</p>
+                <h3>IKEA consumer journey</h3>
+                <p class="experience-card-summary">Mapped the customer journey during an IKEA London field trip, examining the retail experience across customer touchpoints.</p>
+                <span class="experience-card-link" aria-hidden="true">View project ↗</span>
+              </div>
+            </a>
+          </div>
+        </section>
       </div>
       <aside class="experience-principle" aria-labelledby="marketing-principle-title">
         <h3 id="marketing-principle-title">A more considered <span class="principle-highlight">view of marketing</span></h3>
@@ -3253,7 +3349,7 @@
         <article class="education-item">
           <h3>Bachelor of Digital Marketing with Entrepreneurship Minor (transferred)</h3>
           <p>Completed 14 modules at RMIT Vietnam (2021–23) before transferring, earning 12 distinctions. Built foundations in digital marketing, business analysis and entrepreneurship, using GA4, SEMrush, Similarweb and Meta Business Suite to assess website, search and social performance.</p>
-          <time datetime="2021">2021 to 2023</time>
+          <time datetime="2021">2021–2023</time>
         </article>
       </div>
     </section>
