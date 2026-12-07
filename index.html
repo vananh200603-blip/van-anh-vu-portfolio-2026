@@ -2898,14 +2898,14 @@
     }
     #education .section-heading {
       display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.35fr) minmax(220px, .8fr);
-      grid-template-areas: "title photos copy";
-      align-items: center;
-      gap: clamp(24px, 3vw, 48px);
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "title";
+      align-items: end;
+      gap: 0;
       width: min(100%, 1600px);
       margin-right: auto;
       margin-left: auto;
-      margin-bottom: clamp(20px, 3vw, 42px);
+      margin-bottom: clamp(18px, 2vw, 28px);
     }
     #education .title-highlight {
       display: inline-block;
@@ -2930,59 +2930,16 @@
       position: relative;
       left: -.12em;
     }
-    #education .section-heading .script { margin-top: 24px; }
-    #education .education-photo-pair {
-      position: relative;
-      z-index: 1;
-      grid-area: photos;
-      display: grid;
-      grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
-      grid-template-rows: 170px 170px;
-      gap: 10px;
-      min-width: 0;
-      width: 100%;
-      max-width: 620px;
-      justify-self: center;
-      margin-left: 0;
-      padding: 0;
-    }
-    #education .education-photo-pair img {
-      position: relative;
-      z-index: 1;
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    #education .education-photo-pair img:first-child { grid-area: 1 / 1; }
-    #education .education-photo-pair img:nth-child(2) { grid-area: 2 / 1; }
-    #education .education-photo-pair img:nth-child(3) { grid-area: 1 / 2 / 3 / 3; }
-    #education .education-intro {
-      grid-area: copy;
-      max-width: 32ch;
-      justify-self: end;
-      margin: 0;
-      font-size: 15px;
-      line-height: 1.6;
-    }
     @media (max-width: 900px) and (min-width: 761px) {
-      #education .section-heading {
-        grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
-        grid-template-areas: "title photos" "copy copy";
-        gap: 20px 12px;
-      }
-      #education .education-title { margin-right: 0; }
-      #education .section-heading h2 { font-size: clamp(3.5rem, 7vw, 5.5rem); }
-      #education .education-photo-pair { width: min(100%, 430px); justify-self: center; margin-left: 0; }
-      #education .education-intro { max-width: 40ch; justify-self: end; }
       #education .education-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     #education .education-list {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0 clamp(20px, 4vw, 60px);
+      gap: 0 clamp(24px, 4vw, 60px);
       max-width: none;
       margin: 0;
+      background: transparent;
     }
     @media (max-width: 900px) and (min-width: 761px) {
       #education .education-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -2990,36 +2947,49 @@
     #education .education-item {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto auto 1fr;
       align-content: start;
-      gap: 12px;
-      padding: 18px 0 0;
-      border-top: 1px solid rgba(23, 26, 23, .42);
+      gap: 14px;
+      min-width: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
     }
     #education .education-item:nth-child(n) { margin-top: 0; }
-    #education .education-item:nth-child(2) { margin-top: 100px; }
-    #education .education-item:nth-child(3) { margin-top: 200px; }
-    @media (max-width: 900px) {
-      #education .education-item:nth-child(2) { margin-top: 72px; }
-      #education .education-item:nth-child(3) { margin-top: 0; }
-    }
     #education .education-item h3 {
-      font-size: clamp(1.35rem, 2.2vw, 2rem);
-      font-weight: 600;
-      line-height: 1.05;
+      grid-row: 2;
+      font-family: var(--serif);
+      font-size: clamp(1.5rem, 2.3vw, 2.35rem);
+      font-weight: 400;
+      letter-spacing: -.025em;
+      line-height: .98;
     }
     #education .education-item p {
       grid-column: 1;
-      font-size: 17px;
-      line-height: 1.55;
+      grid-row: 3;
+      font-size: 15px;
+      line-height: 1.6;
     }
     #education .education-item time {
       grid-column: 1;
-      grid-row: auto;
+      grid-row: 1;
       color: #56604F;
-      font-size: 13px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .08em;
       text-align: left;
       text-transform: uppercase;
     }
+    #education .education-item time::before {
+      display: block;
+      margin-bottom: 10px;
+      color: #74766E;
+      font-size: 9px;
+      letter-spacing: .12em;
+    }
+    #education .education-item:nth-child(1) time::before { content: "01 / UK DEGREE"; }
+    #education .education-item:nth-child(2) time::before { content: "02 / DIGITAL MARKETING"; }
+    #education .education-item:nth-child(3) time::before { content: "03 / VIETNAM DEGREE"; }
     @media (max-width: 760px) {
       .timeline > .job:first-child {
         grid-template-columns: minmax(0, 1fr);
@@ -3027,16 +2997,9 @@
         gap: 16px;
       }
       .timeline > .job:first-child .savills-photo { max-width: 520px; }
-      #education .section-heading {
-        grid-template-columns: 1fr;
-        grid-template-areas: "title" "photos" "copy";
-        gap: 24px;
-      }
-      #education .education-title { justify-self: center; margin-right: 0; text-align: center; }
-      #education .section-heading h2 { margin-inline: auto; font-size: clamp(3.5rem, 12vw, 6rem); }
+      #education .education-title { justify-self: start; margin-right: 0; text-align: left; }
+      #education .section-heading h2 { margin-left: 0; font-size: clamp(3.5rem, 12vw, 6rem); }
       #education .education-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
-      #education .education-photo-pair { width: min(100%, 430px); gap: 8px; margin-left: 0; }
-      #education .education-intro { max-width: 40ch; justify-self: center; }
     }
     @media (max-width: 600px) {
       #certificates .award-sticker,
@@ -3052,26 +3015,14 @@
         text-align: left;
       }
       #education .section-heading h2 { font-size: clamp(3.2rem, 15vw, 4.5rem); }
-      #education .section-heading h2 br { display: initial; }
-      #education .section-heading {
-        grid-template-columns: 1fr;
-        grid-template-areas: "title" "photos" "copy";
-        gap: 18px;
-      }
-      #education .education-title { justify-self: center; margin-right: 0; text-align: center; }
-      #education .education-photo-pair {
-        width: min(100%, 320px);
-        justify-self: start;
-        margin-left: 0;
-      }
-      #education .education-intro { max-width: 36ch; justify-self: center; }
+      #education .education-title { justify-self: start; margin-right: 0; text-align: left; }
       #education .education-list { grid-template-columns: 1fr; gap: 0; }
-      #education .education-item:nth-child(n) { margin-top: 0; padding: 20px 0; }
+      #education .education-item:nth-child(n) { margin-top: 0; padding: 20px; }
     }
     .hero { padding-bottom: 16px; }
-    .glance-panel { padding-top: 6px; padding-bottom: 12px; }
-    .glance-heading { margin-bottom: 16px; font-size: 20px; }
-    .glance-strip { max-width: 1160px; gap: 20px clamp(16px, 2vw, 30px); }
+    .glance-panel { padding-top: 0; padding-bottom: 4px; }
+    .glance-heading { margin-bottom: 10px; font-size: 20px; }
+    .glance-strip { max-width: 1160px; gap: 12px clamp(10px, 1.2vw, 18px); }
     .glance-sticker::before { font-size: 12px; }
     .glance-sticker span { font-size: 14px; line-height: 1.5; }
     .glance-sticker strong { margin-bottom: 9px; font-size: 13px; }
@@ -3079,20 +3030,15 @@
     .availability,
     .hero-facts,
     .work-panel > .section-heading > .section-copy,
-    .experience-principle p,
-    #education .education-intro {
+    .experience-principle p {
       font-size: 17px;
       line-height: 1.65;
     }
-    #education .education-intro {
-      font-size: 20px;
-      line-height: 1.55;
-    }
     @media (max-width: 600px) {
       .hero { padding-bottom: 24px; }
-      .glance-panel { padding-top: 6px; padding-bottom: 12px; }
-      .glance-heading { margin-bottom: 14px; }
-      .glance-strip { gap: 18px 16px; }
+      .glance-panel { padding-top: 0; padding-bottom: 4px; }
+      .glance-heading { margin-bottom: 8px; }
+      .glance-strip { gap: 12px; }
       .glance-sticker span { font-size: 13px; }
     }
     #in-the-news .news-photo.greenwich-poster,
@@ -3326,14 +3272,7 @@
       <div class="section-heading">
         <div class="education-title">
           <h2 id="education-title">Where <span class="education-title-i">I</span><br><span class="title-highlight">learned</span></h2>
-          <span class="script">and what I took with me</span>
         </div>
-        <div class="education-photo-pair" role="group" aria-label="Photos from university and mentoring">
-          <img src="images/education-classmates.jpeg" alt="Van-Anh and classmates with their tutor in a university classroom">
-          <img src="images/education-team-selfie.jpeg" alt="Van-Anh and classmates taking a group selfie in a university classroom">
-          <img src="images/education-peer-support.jpeg" alt="Van-Anh standing with a classmate in a classroom">
-        </div>
-        <p class="education-intro">A First Class degree shaped by study in Vietnam and the UK.</p>
       </div>
       <div class="education-list">
         <article class="education-item">
